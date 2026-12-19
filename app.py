@@ -125,9 +125,9 @@ elif page == "Price Prediction":
 
                     user_input[feature] = st.number_input(
                         label,
-                        min_value=float(details["min"]),
-                        max_value=float(details["max"]),
-                        value=float(details["default"])
+                        min_value=float(details["min"]) if "min" in details else None,
+                        max_value=float(details["max"]) if "max" in details else None,
+                        value=float(details.get("default", 0))
                     )
 
                 else:
